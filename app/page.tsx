@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useMutation, useQuery } from 'convex/react'
 import { api } from '../convex/_generated/api'
 import { GameFlow } from '../components/game-flow'
+import { getConvexUrl } from '../lib/convex-url'
 import { getPreference, normalizePlayerName, preferences, setPreference } from '../lib/preferences'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Copy, Crown, DoorOpen, Heart, Link2, LoaderCircle, Spade, UserX, Users } from 'lucide-react'
 
@@ -162,18 +163,39 @@ function GamePage() {
   )
 }
 
-export default function Page() {
-  const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL
-  let hasValidConvexUrl = false
-  if (convexUrl) {
+function ConvexSetupOption({ title, value, children }: { title: string; value: string; children: React.ReactNode }) {
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle')
+
+  async function copyValue() {
     try {
-      hasValidConvexUrl = new URL(convexUrl).protocol === 'https:'
+      await navigator.clipboard.writeText(value)
+      setCopyStatus('copied')
     } catch {
-      hasValidConvexUrl = false
+      setCopyStatus('error')
     }
   }
 
-  if (!hasValidConvexUrl) {
+  return (
+    <div className="service-option">
+      <h2>{title}</h2>
+      {children}
+      <div className="service-option-value">
+        <code>{value}</code>
+        <button type="button" className="game-invite-button" onClick={copyValue} aria-label={`Copier — ${title}`}>
+          {copyStatus === 'copied' ? <Check size={14} /> : <Copy size={14} />}
+          {copyStatus === 'copied' ? 'Copié' : 'Copier'}
+        </button>
+      </div>
+      <div role="status">
+        {copyStatus === 'copied' && <span className="sr-only">Ligne copiée.</span>}
+        {copyStatus === 'error' && <p>La copie automatique a échoué. Sélectionnez et copiez la ligne.</p>}
+      </div>
+    </div>
+  )
+}
+
+export default function Page() {
+  if (!getConvexUrl()) {
     return (
       <main className="game-shell">
         <header className="topbar">
@@ -182,10 +204,18 @@ export default function Page() {
             <span>the gang<span className="brand-period">.</span></span>
           </a>
         </header>
-        <section className="service-message" role="status">
+        <section className="service-message">
           <span className="section-kicker">UNE DERNIÈRE ÉTAPE</span>
           <h1>La table est presque <em>prête.</em></h1>
-          <p>Définissez <code>NEXT_PUBLIC_CONVEX_URL</code> sur <code>https://clever-ram-410.convex.cloud</code> dans l’environnement du projet Vercel, puis redéployez.</p>
+          <div className="service-options">
+            <ConvexSetupOption title="Frontend local avec Convex hébergé" value="NEXT_PUBLIC_CONVEX_URL=https://clever-ram-410.convex.cloud">
+              <p>Ajoutez cette ligne dans <code>.env.local</code>.</p>
+            </ConvexSetupOption>
+            <ConvexSetupOption title="Frontend et Convex en local" value="pnpm exec convex dev">
+              <p>Lancez cette commande dans un autre terminal.</p>
+            </ConvexSetupOption>
+          </div>
+          <p>Relancez ensuite <code>pnpm dev</code>.</p>
         </section>
       </main>
     )
