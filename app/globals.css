@@ -139,6 +139,12 @@ h1 em, h2 em { font-weight: 400; color: #9a7543; }
 .service-message h1 { margin: 16px 0 12px; font: 400 clamp(36px, 5vw, 54px)/1.05 Georgia,serif; letter-spacing: -2px; }
 .service-message p { max-width: 520px; color: #737a71; font: 15px/1.7 Georgia,serif; }
 .service-message code { padding: 2px 5px; border-radius: 3px; background: #ebe7dc; color: #39493c; font: 12px monospace; }
+.service-options { display: grid; gap: 12px; width: min(100%, 600px); margin-top: 20px; text-align: left; }
+.service-option { padding: 14px; border: 1px solid #ded9cc; border-radius: 8px; }
+.service-option h2 { margin: 0 0 8px; font-size: 15px; }
+.service-option-value { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.service-option-value code { overflow-wrap: anywhere; }
+.service-option-value .game-invite-button { font-size: 12px; }
 .spin { animation: spin 1s linear infinite; }@keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 760px) { .topbar { height: 62px; padding: 0 20px; }.top-right > span:not(.online-dot):not(.top-divider) { display: none; }.landing { padding: 47px 22px 0; grid-template-columns: 1fr; }.hero-copy { max-width: 540px; margin: 0 auto; }.hero-copy h1 { font-size: 58px; }.table-art { min-height: 350px; margin-top: 26px; }.felt-oval { width: min(100%, 420px); }.how-section { margin-top: 30px; grid-template-columns: 1fr; gap: 23px; padding-top: 34px; }.how-steps { gap: 17px; }.how-steps p { font-size: 11px; }.footer { gap: 12px; font-size: 8px; }.room-page { padding: 27px 20px 0; }.room-heading { align-items: start; padding-top: 28px; }.room-heading h1 { font-size: 37px; }.room-code-card { min-width: 123px; padding: 10px; }.room-main { grid-template-columns: 1fr; }.players-panel { min-height: 0; }.hand-panel { min-height: 290px; }.table-waiting { min-height: 250px; } }
 @media (max-width: 760px) { .topbar-game { height: 54px; padding: 0 16px; }.game-top-right { gap: 5px; }.game-top-right > span:not(.top-divider) { display: none; }.topbar .game-top-right > span.game-room-code { display: flex; }.room-page-active-game { padding: 12px 16px 0; } }
